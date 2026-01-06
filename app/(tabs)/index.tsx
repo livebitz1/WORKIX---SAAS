@@ -135,6 +135,9 @@ function JobCard({ job, onPress }: { job: (typeof DUMMY_JOBS)[0]; onPress: () =>
 export default function HomeScreen() {
   const [radius, setRadius] = useState<number>(3);
 
+  // Filter jobs in real-time according to the selected radius
+  const filteredJobs = DUMMY_JOBS.filter((job) => job.distanceKm <= radius);
+
   const renderItem = useCallback(
     ({ item }) => <JobCard job={item} onPress={() => {}} />,
     [],
@@ -147,7 +150,7 @@ export default function HomeScreen() {
 
       <View style={styles.jobsHeader}>
         <Text style={styles.jobsHeaderTitle}>Available Opportunities</Text>
-        <Text style={styles.jobsHeaderSubtitle}>Sorted by distance</Text>
+        <Text style={styles.jobsHeaderSubtitle}>{`Showing ${filteredJobs.length} result${filteredJobs.length === 1 ? '' : 's'} · Sorted by distance`}</Text>
       </View>
     </View>
   );
@@ -155,13 +158,12 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <FlatList
-        data={DUMMY_JOBS}
+        data={filteredJobs}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         ListHeaderComponent={ListHeader}
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
-        scrollIndicatorInsets={{ right: 1 }}
       />
     </SafeAreaView>
   );
