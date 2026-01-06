@@ -18,6 +18,10 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  // Post / plus icon (SF Symbol -> Material Icon)
+  'plus.circle.fill': 'add',
+  // Professional / person icon
+  'person.crop.circle': 'person',
 } as IconMapping;
 
 /**
